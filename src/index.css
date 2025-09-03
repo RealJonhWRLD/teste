@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sheyraf Açaí Design System - Dark theme, mobile-first, açaí-inspired */
+
+@layer base {
+  :root {
+    /* Dark theme for açaí brand */
+    --background: 220 17% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 17% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 17% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Açaí purple brand color */
+    --primary: 253 87% 66%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 220 17% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 17% 17%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 253 87% 66%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 17% 17%;
+    --input: 220 17% 17%;
+    --ring: 253 87% 66%;
+
+    --radius: 0.75rem;
+
+    /* Açaí-specific design tokens */
+    --acai-purple: 253 87% 66%;
+    --acai-purple-dark: 253 87% 56%;
+    --acai-purple-light: 253 87% 76%;
+    
+    /* Gradients */
+    --gradient-acai: linear-gradient(135deg, hsl(253 87% 66%) 0%, hsl(270 87% 66%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 17% 12%) 0%, hsl(220 17% 8%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(253 87% 66%) 0%, hsl(270 87% 66%) 50%, hsl(290 87% 66%) 100%);
+    
+    /* Shadows */
+    --shadow-acai: 0 10px 30px -10px hsl(253 87% 66% / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(220 17% 4% / 0.5);
+    --shadow-button: 0 4px 14px -2px hsl(253 87% 66% / 0.3);
+    
+    /* Transitions */
+    --transition-smooth: all 150ms ease-out;
+    --transition-bounce: all 200ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Açaí-specific component styles */
+  .gradient-acai {
+    background: var(--gradient-acai);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .shadow-acai {
+    box-shadow: var(--shadow-acai);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  /* Product card hover effects */
+  .product-card {
+    @apply gradient-card border border-border rounded-xl p-4 transition-smooth cursor-pointer hover:scale-[1.02] hover:shadow-card;
+  }
+
+  /* Açaí button variants */
+  .btn-acai {
+    @apply gradient-acai text-primary-foreground font-semibold py-3 px-6 rounded-xl shadow-button transition-smooth hover:scale-105 active:scale-95;
+  }
+  
+  .btn-acai-outline {
+    @apply border-2 border-primary text-primary bg-transparent font-semibold py-3 px-6 rounded-xl transition-smooth hover:bg-primary hover:text-primary-foreground;
+  }
+
+  /* Price display */
+  .price {
+    @apply text-primary font-bold text-lg;
+  }
+  
+  .price-small {
+    @apply text-primary font-semibold text-sm;
+  }
+
+  /* Category cards */
+  .category-card {
+    @apply gradient-card border border-border rounded-xl p-6 text-center transition-smooth hover:scale-105 cursor-pointer;
+  }
+
+  /* Input styles */
+  .input-acai {
+    @apply bg-card border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth;
+  }
+}
